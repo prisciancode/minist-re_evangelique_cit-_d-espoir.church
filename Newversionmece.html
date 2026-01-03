@@ -1,0 +1,1421 @@
+
+
+
+
+
+
+
+
+
+        <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINISTERE EVANGELIQUE CITE D'ESPOIR - ULTRA ANIMATED</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Particules animées en arrière-plan */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 51, 160, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Effet de neige */
+        .snow {
+            position: fixed;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Header avec effets 3D */
+        .header {
+            background: linear-gradient(135deg, #0033a0 0%, #1e3a8a 50%, #4f46e5 100%);
+            color: #fff;
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 51, 160, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateZ(0);
+            animation: headerGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes headerGlow {
+            0% { box-shadow: 0 8px 32px rgba(0, 51, 160, 0.3); }
+            100% { box-shadow: 0 8px 32px rgba(79, 70, 229, 0.5); }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: brandPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes brandPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            fill: #fff;
+            stroke: #fff;
+            stroke-width: 2;
+            animation: logoRotate 4s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        @keyframes logoRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #fff, #4f46e5, #fff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .menu-button {
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(79, 70, 229, 0.3));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            animation: buttonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+        }
+
+        .menu-button:hover {
+            transform: scale(1.2) rotate(180deg);
+            background: linear-gradient(45deg, rgba(79, 70, 229, 0.5), rgba(255, 255, 255, 0.2));
+        }
+
+        /* Navigation avec effets 3D */
+        .nav {
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.95) 0%, rgba(30, 58, 138, 0.95) 50%, rgba(79, 70, 229, 0.95) 100%);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav.open {
+            max-height: 500px;
+            animation: navSlideDown 0.5s ease-out;
+        }
+
+        @keyframes navSlideDown {
+            0% { transform: translateY(-20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            animation: navItemSlide 0.6s ease-out forwards;
+        }
+
+        @keyframes navItemSlide {
+            to { transform: translateX(0); }
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(79, 70, 229, 0.3));
+            padding-left: 3rem;
+            transform: translateX(10px);
+        }
+
+        .nav-link i {
+            margin-right: 1rem;
+            width: 24px;
+            font-size: 1.2rem;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* Hero Section avec effets parallax */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.9) 0%, rgba(30, 58, 138, 0.8) 50%, rgba(79, 70, 229, 0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1705354154932-f6bf95451868?q=80&w=1200&auto=format&fit=crop') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(79, 70, 229, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(0, 51, 160, 0.3) 0%, transparent 50%);
+            animation: heroShimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes heroShimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            position: relative;
+            z-index: 2;
+            animation: heroContentSlide 1s ease-out;
+        }
+
+        @keyframes heroContentSlide {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(45deg, #fff, #4f46e5, #fff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: heroTitleGlow 3s ease-in-out infinite;
+            font-family: 'Orbitron', monospace;
+        }
+
+        @keyframes heroTitleGlow {
+            0% { background-position: 0% 50%; filter: drop-shadow(0 0 20px rgba(79, 70, 229, 0.5)); }
+            50% { background-position: 100% 50%; filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8)); }
+            100% { background-position: 0% 50%; filter: drop-shadow(0 0 20px rgba(79, 70, 229, 0.5)); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: heroTextFade 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes heroTextFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 0.9; transform: translateY(0); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #fff 0%, #4f46e5 100%);
+            color: #0033a0;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: ctaButtonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes ctaButtonPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(79, 70, 229, 0.4); }
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(79, 70, 229, 0.6);
+        }
+
+        /* Sections avec effets 3D */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, #0033a0, #4f46e5, #0033a0);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: sectionTitleGlow 4s ease-in-out infinite;
+            font-family: 'Orbitron', monospace;
+        }
+
+        @keyframes sectionTitleGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cards avec effets 3D spectaculaires */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 30px 60px rgba(79, 70, 229, 0.3);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            color: #4f46e5;
+            margin-bottom: 1.5rem;
+            animation: iconFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(79, 70, 229, 0.3));
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #0033a0;
+            animation: cardTitleSlide 0.8s ease-out;
+        }
+
+        @keyframes cardTitleSlide {
+            0% { transform: translateX(-20px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Agenda avec animations fluides */
+        .agenda {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(226, 232, 240, 0.9) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(79, 70, 229, 0.1);
+            animation: agendaSlide 1s ease-out;
+        }
+
+        @keyframes agendaSlide {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .agenda-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, rgba(79, 70, 229, 0.05) 100%);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agenda-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .agenda-item:hover::before {
+            left: 100%;
+        }
+
+        .agenda-item:hover {
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.2);
+        }
+
+        .agenda-day {
+            background: linear-gradient(135deg, #0033a0 0%, #4f46e5 100%);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-right: 1.5rem;
+            min-width: 120px;
+            text-align: center;
+            animation: dayPulse 2s ease-in-out infinite;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        @keyframes dayPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .agenda-event {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        /* Formulaire avec effets avancés */
+        .form-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            animation: formSlide 1s ease-out;
+        }
+
+        @keyframes formSlide {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: #0033a0;
+            font-size: 1.1rem;
+            animation: labelSlide 0.6s ease-out;
+        }
+
+        @keyframes labelSlide {
+            0% { transform: translateX(-20px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(79, 70, 229, 0.2);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+            transform: scale(1.02);
+        }
+
+        .form-button {
+            background: linear-gradient(135deg, #0033a0 0%, #4f46e5 100%);
+            color: #fff;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .form-button:hover::before {
+            left: 100%;
+        }
+
+        .form-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.5);
+        }
+
+        /* Vidéo avec effets 3D */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            margin: 3rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(79, 70, 229, 0.3);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        /* Footer avec effets spectaculaires */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #0033a0 100%);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 51, 160, 0.1) 0%, transparent 50%);
+            animation: footerShimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes footerShimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0033a0 0%, #4f46e5 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+            animation: socialFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes socialFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, #fff 0%, #4f46e5 100%);
+            color: #0033a0;
+            transform: translateY(-10px) scale(1.2) rotate(360deg);
+            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.5);
+        }
+
+        .footer-text {
+            opacity: 0.9;
+            font-size: 1rem;
+            animation: footerTextFade 2s ease-out;
+        }
+
+        @keyframes footerTextFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 0.9; transform: translateY(0); }
+        }
+
+        /* Responsive avec animations */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            .title {
+                font-size: 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 4rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .agenda-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .agenda-day {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .footer-social {
+                gap: 2rem;
+            }
+
+            .social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animations d'entrée */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Masquer les sections par défaut */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: tabSlideIn 0.6s ease-out;
+        }
+
+        @keyframes tabSlideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0033a0 0%, #4f46e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: loadingFadeOut 1s ease-out 2s forwards;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes loadingFadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Particules animées -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Effet de neige -->
+    <div class="snow" id="snow"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <svg class="logo" viewBox="0 0 200 200" aria-label="Logo MECE">
+                    <circle cx="100" cy="80" r="50" />
+                    <path d="M50 80h100" />
+                    <path d="M100 30v100" />
+                    <path d="M70 55c20 12 40 12 60 0" />
+                    <path d="M70 105c20-12 40-12 60 0" />
+                    <path d="M78 38c8 3 14 9 17 14-8-3-14-9-17-14" />
+                    <path d="M40 130c20-12 44-12 68 0 24-12 48-12 72 0" transform="scale(0.75) translate(18 60)" />
+                    <path d="M40 130v18c20-12 44-12 68 0 24-12 48-12 72 0v-18" transform="scale(0.75) translate(18 60)" />
+                    <text x="100" y="88" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">M.E.C.E</text>
+                </svg>
+                <div class="title">MINISTERE EVANGELIQUE CITE D'ESPOIR</div>
+            </div>
+            <button class="menu-button" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <nav class="nav" id="nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showTab('accueil')">
+                        <i class="fas fa-home"></i> Accueil
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showTab('documents')">
+                        <i class="fas fa-book"></i> Documents
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showTab('enseignements')">
+                        <i class="fas fa-chalkboard-teacher"></i> Enseignements
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showTab('predications')">
+                        <i class="fas fa-microphone"></i> Prédications
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showTab('apropos')">
+                        <i class="fas fa-info-circle"></i> À propos
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue au Ministère Evangélique Cité d'Espoir</h1>
+            <p>Notre église vous accueille pour des moments de prière, d'enseignement et de partage fraternel.</p>
+            <a href="#" class="cta-button" onclick="showTab('apropos')">Découvrir notre église</a>
+        </div>
+    </section>
+
+    <!-- Section Accueil -->
+    <div id="accueil" class="tab-content active">
+        <section class="section">
+            <h2 class="section-title">Agenda des événements</h2>
+            <div class="agenda">
+                <div class="agenda-item">
+                    <div class="agenda-day">Lundi</div>
+                    <div class="agenda-event">Intercession: 17h00 à 18h00</div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-day">Mardi</div>
+                    <div class="agenda-event">Culte du soir  : 17h30 à 19h30</div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-day">Mercredi</div>
+                    <div class="agenda-event">Prière de Anna : 17h30 à 19h30</div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-day">Jeudi</div>
+                    <div class="agenda-event">Prière de combat: 17h30 à 19h30</div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-day">Vendredi</div>
+                    <div class="agenda-event">Réunion des mamans: 17h à 18h</div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-day">Dimanche</div>
+                    <div class="agenda-event">Culte d'adoration: 9h30 à 12h30 </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Inscriptions en ligne</h2>
+            <div class="form-container">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="telephone" class="form-label">Numéro de téléphone</label>
+                        <input type="tel" id="telephone" class="form-input" placeholder="Ex: +243..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event" class="form-label">Choisissez un événement</label>
+                        <select id="event" class="form-select" required>
+                            <option value="">-- Sélectionnez --</option>
+                            <option value="bapteme">Baptême</option>
+                            <option value="mariage">Mariage</option>
+                            <option value="formation">Formation</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-button">S'inscrire</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section Documents -->
+    <div id="documents" class="tab-content">
+        <section class="section">
+            <h2 class="section-title">Documents & Versets</h2>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h3>Notre Identité</h3>
+                    <p><strong>Nom :</strong> Ministère Evangélique Cité d'Espoir</p>
+                    <p><strong>Fondée en :</strong> 2008 par Pasteur Fidel IWANA</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Historique</h3>
+                    <p>L'église a grandi au fil des années, accueillant de plus en plus de familles et de jeunes dans la communauté.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Vision et Mission</h3>
+                    <p>Apporter l'espérance, la foi et l'amour à la communauté. Accompagner chacun dans sa marche avec Dieu.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Valeurs Fondamentales</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><strong>Foi :</strong> Grandir dans la confiance en Dieu</li>
+                        <li><strong>Amour :</strong> Accueillir et aimer son prochain</li>
+                        <li><strong>Service :</strong> Être utile à l'église et à la société</li>
+                        <li><strong>Unité :</strong> Marcher ensemble dans la paix</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-bible"></i>
+                    </div>
+                    <h3>Versets du Jour</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><strong>Jean 3:16</strong> - Car Dieu a tant aimé le monde...</li>
+                        <li><strong>Psaume 23:1</strong> - L'Éternel est mon berger...</li>
+                        <li><strong>Romains 8:28</strong> - Toutes choses concourent au bien...</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Équipe Pastorale</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Fiston Mbuyi</li>
+                        <li>Mike Kalambay</li>
+                        <li>Christian Mukuna</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section Enseignements -->
+    <div id="enseignements" class="tab-content">
+        <section class="section">
+            <h2 class="section-title">Enseignements Bibliques</h2>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/wZGXwqNWXvU" frameborder="0" allowfullscreen></iframe>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Enseignements Vidéo</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#" style="color: #0033a0; text-decoration: none;">Étude biblique : La croissance de l'espérance en Dieu</a></li>
+                        <li><a href="#" style="color: #0033a0; text-decoration: none;">Article : Grandir dans la prière</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Documents PDF</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="enseignement1.pdf" download style="color: #0033a0; text-decoration: none;">Enseignement 1 : La foi</a></li>
+                        <li><a href="enseignement2.pdf" download style="color: #0033a0; text-decoration: none;">Enseignement 2 : La prière</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section Prédications -->
+    <div id="predications" class="tab-content">
+        <section class="section">
+            <h2 class="section-title">Prédications</h2>
+            <p style="text-align: center; font-size: 1.3rem; margin-bottom: 3rem; color: #666;">Écoutez nos dernières prédications et messages inspirants</p>
+            
+            <div id="videos-list"></div>
+        </section>
+    </div>
+
+    <!-- Section À propos -->
+    <div id="apropos" class="tab-content">
+        <section class="section">
+            <h2 class="section-title">À propos de nous</h2>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Notre Adresse</h3>
+                    <p>Masina Q.Petro-congo, AV. BOLOBO N25. KINSHASA RDC.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Contact</h3>
+                    <p><strong>Email :</strong> ariansamuel01@gmail.com</p>
+                    <p><strong>Téléphone :</strong> +243 976123433</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Responsable</h3>
+                    <p><strong>Pasteur Fidel IWANA</strong></p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Histoire</h3>
+                    <p>Notre église existe depuis 2008 et accueille tous ceux qui cherchent Dieu.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-social">
+                <a href="https://www.tiktok.com/@ministrevanglique0?is_from_webapp=1&sender_device=pc" target="_blank" class="social-link" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://web.facebook.com/cite.d.espoir.presse.mece" target="_blank" class="social-link" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" class="social-link" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+            <div class="footer-text">
+                © 2025 Ministère Evangélique Cité d'Espoir. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Base de données locale (simulation)
+        const database = {
+            events: [
+                { id: 1, day: 'Lundi', event: 'Intercession', time: '18:00' },
+                { id: 2, day: 'Mardi', event: 'Culte du soir', time: '19:00' },
+                { id: 3, day: 'Mercredi', event: 'Prière de Anna', time: '17:00' },
+                { id: 4, day: 'Jeudi', event: 'Prière de combat', time: '18:30' },
+                { id: 5, day: 'Vendredi', event: 'Réunion des mamans', time: '16:00' },
+                { id: 6, day: 'Dimanche', event: 'Culte d\'adoration', time: '10:00' }
+            ],
+            registrations: [],
+            verses: [
+                { id: 1, reference: 'Jean 3:16', text: 'Car Dieu a tant aimé le monde qu\'il a donné son Fils unique...' },
+                { id: 2, reference: 'Psaume 23:1', text: 'L\'Éternel est mon berger, je ne manquerai de rien.' },
+                { id: 3, reference: 'Romains 8:28', text: 'Toutes choses concourent au bien de ceux qui aiment Dieu...' }
+            ],
+            team: [
+                { id: 1, name: 'Fiston Mbuyi', role: 'Pasteur' },
+                { id: 2, name: 'Mike Kalambay', role: 'Évangéliste' },
+                { id: 3, name: 'Christian Mukuna', role: 'Diacre' }
+            ]
+        };
+
+        // Fonctions de base de données
+        function saveRegistration(phone, event) {
+            const registration = {
+                id: Date.now(),
+                phone: phone,
+                event: event,
+                date: new Date().toISOString()
+            };
+            database.registrations.push(registration);
+            console.log('Inscription sauvegardée:', registration);
+            return registration;
+        }
+
+        function getEvents() {
+            return database.events;
+        }
+
+        function getVerses() {
+            return database.verses;
+        }
+
+        function getTeam() {
+            return database.team;
+        }
+
+        // Animations et effets
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function createSnow() {
+            const snowContainer = document.getElementById('snow');
+            const snowflakeCount = 100;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('open');
+        }
+
+        function showTab(tabId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            document.getElementById(tabId).classList.add('active');
+            
+            // Fermer le menu sur mobile
+            if (window.innerWidth < 768) {
+                document.getElementById('nav').classList.remove('open');
+            }
+            
+            // Afficher les vidéos si onglet Prédications
+            if (tabId === 'predications') {
+                showVideos();
+            }
+        }
+
+        // Liste des vidéos
+        const videos = [
+            { type: 'youtube', url: 'https://www.youtube.com/embed/wZGXwqNWXvU' },
+            { type: 'youtube', url: 'https://www.youtube.com/embed/2Vv-BfVoq4g' },
+            { type: 'tiktok', url: 'https://www.tiktok.com/embed/7351234567890123456' },
+            { type: 'facebook', url: 'https://web.facebook.com/share/v/1BQnLoZLqU/' }
+        ];
+
+        function showVideos() {
+            const container = document.getElementById('videos-list');
+            container.innerHTML = '';
+            
+            videos.forEach((video, index) => {
+                if (video.type === 'youtube') {
+                    container.innerHTML += `
+                        <div class="video-container" style="margin-bottom: 2rem;">
+                            <iframe src="${video.url}" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    `;
+                } else if (video.type === 'tiktok') {
+                    container.innerHTML += `
+                        <div style="margin-bottom: 2rem; text-align: center;">
+                            <iframe width="325" height="575" src="${video.url}" frameborder="0" allowfullscreen style="border-radius: 15px;"></iframe>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Gestion du formulaire
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('telephone').value;
+            const event = document.getElementById('event').value;
+            
+            if (phone && event) {
+                const registration = saveRegistration(phone, event);
+                
+                // Animation de succès
+                const button = document.querySelector('.form-button');
+                const originalText = button.textContent;
+                button.textContent = '✓ Inscription réussie !';
+                button.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = 'linear-gradient(135deg, #0033a0 0%, #4f46e5 100%)';
+                }, 3000);
+                
+                // Réinitialiser le formulaire
+                this.reset();
+            }
+        });
+
+        // Fermer le menu en cliquant à l'extérieur
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('nav');
+            const menuButton = document.querySelector('.menu-button');
+            
+            if (!nav.contains(event.target) && !menuButton.contains(event.target)) {
+                nav.classList.remove('open');
+            }
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Masquer le loading après 2 secondes
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+            }, 2000);
+
+            // Créer les effets visuels
+            createParticles();
+            createSnow();
+
+            // Observer les éléments
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+
+            // Animation des éléments de navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, index) => {
+                item.style.animationDelay = (index * 0.1) + 's';
+            });
+        });
+
+        // Effet de parallax sur le scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Effet de typing pour le titre
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Animation de typing au chargement
+        window.addEventListener('load', function() {
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                typeWriter(heroTitle, originalText, 50);
+            }
+        });
+    </script>
+   
+        
+</body>
+</html>
